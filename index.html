@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+  <head>
+    <title>Recherche de livres</title>
+    <meta charset="utf-8" />
+    <link rel="shortcut icon" type="image/x-icon" href="favicon-js.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1 id="title">Recherche livre</h1>
+
+      <p id="explication">
+        Cette page permet de rechercher des livres via l'API publique
+        de <a href="https://openlibrary.org/" target="_blank">Open Library</a>.<br />
+        Vous pouvez saisir le nom d'un livre et ses thèmes. Et enregistrez vos livres favoris pour les
+        retrouver facilement.
+      </p>
+    </header>
+    <hr />
+
+    <main id="conteneur">
+      <!-- Section de recherche (avec résultats) -->
+      <section id="section-recherche">
+        <div id="bloc-recherche">
+          <!-- Champ de recherche -->
+          <input type="text" placeholder="Que cherchez-vous ?" />
+
+          <!-- Boutons -->
+          <button
+            id="btn-lancer-recherche"
+            type="button"
+            class="btn_clicable"
+            title="Lancer la recherche"
+          >
+          <!-- Icone Loupe (provenant de flaticon.com) -->
+            <img src="images/loupe.svg" alt="Loupe pour recherche" width="22" />
+          </button>
+          <button
+            id="btn-filtrer-recherche"
+            type="button"
+            class="btn_clicable"
+            title="Filtrer la recherche"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 17 16" fill="none" class="">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M7.17375 2.39015H15.5334C16.0239 2.39015 16.4216 2.78782 16.4216 3.27835C16.4216 3.76888 16.0239 4.16654 15.5334 4.16654H7.17375C6.80707 5.20032 5.81982 5.94292 4.66194 5.94292C3.50406 5.94292 2.51678 5.20032 2.15013 4.16654H0.896005C0.405474 4.16654 0.0078125 3.76888 0.0078125 3.27835C0.0078125 2.78782 0.405474 2.39015 0.896005 2.39015H2.15013C2.51681 1.35637 3.50406 0.61377 4.66194 0.61377C5.81982 0.61377 6.80707 1.35637 7.17375 2.39015ZM3.77465 3.27873C3.77465 3.76848 4.17309 4.16693 4.66284 4.16693C5.15259 4.16693 5.55103 3.76848 5.55103 3.27873C5.55103 2.78898 5.15259 2.39054 4.66284 2.39054C4.17309 2.39054 3.77465 2.78898 3.77465 3.27873ZM7.17375 12.338H15.5334C16.0239 12.338 16.4216 12.7357 16.4216 13.2262C16.4216 13.7168 16.0239 14.1144 15.5334 14.1144H7.17375C6.80707 15.1482 5.81982 15.8908 4.66194 15.8908C3.50406 15.8908 2.51678 15.1482 2.15013 14.1144H0.896005C0.405474 14.1144 0.0078125 13.7168 0.0078125 13.2262C0.0078125 12.7357 0.405474 12.338 0.896005 12.338H2.15013C2.51681 11.3043 3.50406 10.5617 4.66194 10.5617C5.81982 10.5617 6.8071 11.3043 7.17375 12.338ZM3.77465 13.2264C3.77465 13.7161 4.17309 14.1146 4.66284 14.1146C5.15259 14.1146 5.55103 13.7161 5.55103 13.2264C5.55103 12.7366 5.15259 12.3382 4.66284 12.3382C4.17309 12.3382 3.77465 12.7366 3.77465 13.2264ZM15.5334 7.36416H14.2793C13.9126 6.33037 12.9254 5.58777 11.7675 5.58777C10.6096 5.58777 9.62235 6.33037 9.25567 7.36416H0.896005C0.405474 7.36416 0.0078125 7.76182 0.0078125 8.25235C0.0078125 8.74288 0.405474 9.14054 0.896005 9.14054H9.25567C9.62232 10.1743 10.6096 10.9169 11.7675 10.9169C12.9254 10.9169 13.9126 10.1743 14.2793 9.14054H15.5334C16.0239 9.14054 16.4216 8.74288 16.4216 8.25235C16.4216 7.76182 16.0239 7.36416 15.5334 7.36416ZM11.7683 9.14069C11.2786 9.14069 10.8801 8.74225 10.8801 8.2525C10.8801 7.76275 11.2786 7.36431 11.7683 7.36431C12.2581 7.36431 12.6565 7.76275 12.6565 8.2525C12.6565 8.74225 12.2581 9.14069 11.7683 9.14069Z" fill="#1D262D"></path>
+            </svg>
+          </button>
+        </div>
+        <div id="conteneur-badges"></div>
+
+        <!-- Résultats de recherche -->
+        <div id="bloc-gif-attente">
+          <img
+            src="images/attente-ajax.gif"
+            alt="GIF Attente de résultats"
+            width="50"
+          />
+        </div>
+        <div id="bloc-resultats">
+          <!-- résultat généré par le javascript -->
+        </div>
+      </section>
+
+      <!-- Section de séparation (avec la bordure verte) -->
+      <section id="section-separation"></section>
+
+      <div id="favoris">
+        <!-- Section des livres favoris -->
+        <section id="section-favoris">
+          <h2>Livres favoris</h2>
+          <p>
+            Cliquer sur un livre favori ci-dessous pour le rechercher :
+          </p>
+          <ul id="liste-favoris">
+            <!-- Liste générée par le javascript -->
+          </ul>
+          <p class="info-vide">(Aucun livre favori)</p>
+        </section>
+      </div>
+      
+    </main>
+
+    <!-- Chargement du script principal en tant que module -->
+	  <script type="module" src="js/main.js"></script>
+  </body>
+</html>

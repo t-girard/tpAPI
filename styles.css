@@ -1,0 +1,251 @@
+/* Importation de la police Roboto */
+@import url(https://fonts.googleapis.com/css?family=Roboto);
+
+/* Définition des principales couleurs */
+:root {
+  --text-color: #fafafa; /* (Texte presque blanc) */
+  --background: #34495e; /* (Fond bleu foncé) */
+  --background-button: #bebebe;
+  --main-green: rgb(26, 188, 156);
+  --active-green: rgb(20, 156, 128);
+  --almost-black: #2d2d2d;
+}
+
+* {
+  color: var(--text-color);
+  box-sizing: border-box; /* Recommandé pour éviter les débordements */
+}
+
+body {
+  background-color: var(--background);
+  font: 14pt Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  width: 70%;
+  margin: 40px auto;
+}
+
+p.info-vide {
+  font-style: italic;
+}
+
+h1 {
+  text-align: center;
+  font-variant: small-caps;
+  font-size: 2.5em;
+  color: var(--main-green);
+}
+
+#title{
+  cursor: pointer;
+}
+
+#explication {
+  font-size: 1.2em;
+}
+
+#conteneur {
+  display: flex;
+  flex: 1;
+  margin: 30px auto;
+}
+
+#section-recherche {
+  margin-top: 0;
+  flex: 1 1 auto;
+}
+
+#bloc-recherche {
+  display: flex;
+  margin: 0 auto;
+  min-width: 450px;
+  flex-direction: row;
+  position: relative;
+}
+
+#bloc-recherche > input[type="text"],
+#bloc-recherche > button {
+  display: block;
+  font-size: 1.2em;
+}
+
+#bloc-recherche > input[type="text"] {
+  color: var(--almost-black);
+  flex: 1;
+  padding: 0.7em;
+  border: 0.3em solid var(--main-green);
+}
+
+#bloc-recherche > button {
+  padding: 0.8em 0.8em;
+  border: 1px solid var(--main-green);
+  background-color: var(--background-button);
+}
+
+#bloc-recherche > button.btn_clicable {
+  background-color: var(--main-green);
+}
+
+#bloc-recherche > button:focus {
+  outline: 0 !important;
+}
+
+#bloc-recherche > button.btn_clicable:hover {
+  cursor: pointer;
+  border: 1px solid white;
+}
+
+#bloc-recherche > button.btn_clicable:active {
+  background-color: var(--active-green);
+}
+
+#menu-sujets {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: white;
+  border: 2px solid var(--main-green);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.item-sujet {
+  color: var(--almost-black);
+  padding: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #ddd;
+}
+
+.item-sujet:hover {
+  background-color: var(--main-green);
+  color: white;
+}
+
+#conteneur-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.badge-sujet-actif {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--main-green);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.badge-sujet-actif span {
+  margin-right: 8px;
+}
+
+#bloc-gif-attente {
+  display: none;
+  margin: 40px;
+  text-align: center;
+}
+
+#bloc-resultats {
+  margin-top: 50px;
+}
+
+#bloc-resultats .resultat {
+   position: relative;
+   border: 0.3em solid var(--main-green);
+   margin-top: 50px;
+   display: flex;
+   align-items: center;
+   padding-right: 40px;
+}
+
+#bloc-resultats h1 {
+  font-size: 4ch;
+  margin: 10px;
+  text-align: left;
+}
+
+#bloc-resultats p {
+  margin: 20px;
+}
+
+#bloc-resultats ul {
+  list-style-type: none;
+  margin: 0;
+}
+
+#bloc-resultats>.resultat>img:first-child {
+  width: 50;
+  height: 20vh;
+}
+
+#bloc-resultats > .resultat > img:last-child {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  width: 30px;
+}
+
+#section-separation {
+  border-left: 2px dashed var(--main-green);
+  margin: 0 20px;
+}
+
+#favoris {
+  display: flex;
+  flex-direction: column;
+}
+
+#section-favoris {
+  flex: 0 0 300px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+#section-favoris h2 {
+  margin-top: 0;
+}
+
+#section-favoris p {
+  margin-bottom: 8px;
+}
+
+#liste-favoris li {
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+#liste-favoris li span {
+  text-decoration: underline;
+}
+
+#liste-favoris li span:hover {
+  color: var(--main-green);
+}
+
+.supprFavori{
+  width: 15px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+@media (max-width: 900px) {
+  #conteneur {
+    flex-direction: column-reverse;
+  }
+  #section-separation {
+    border-top: 2px dashed var(--main-green);
+    margin: 0 -10px 40px -10px;
+  }
+  #section-favoris {
+    flex: 0;
+  }
+}
